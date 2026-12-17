@@ -1,69 +1,198 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santhiya S | My First Website</title>
+  <style>
+    :root {
+      --primary: #4a5bdc;
+      --accent: #8b5cf6;
+      --dark: #171a2e;
+      --text: #555b70;
+      --bg: #f4f6ff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f4ff;
-            text-align: center;
-            margin: 0;
-        }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 8%;
+      background: var(--dark);
+    }
+    nav a { color: #fff; text-decoration: none; margin-left: 20px; }
+    nav a:hover { color: #c4b5fd; }
+    nav .logo { margin: 0; font-weight: 700; font-size: 20px; }
 
-        header {
-            background-color: #4a5bdc;
-            color: white;
-            padding: 30px;
-        }
+    header {
+      text-align: center;
+      color: #fff;
+      padding: 100px 20px 120px;
+      background: linear-gradient(135deg, var(--primary), var(--accent), #ec4899);
+      background-size: 200% 200%;
+      animation: gradient 8s ease infinite;
+    }
+    header h1 { font-size: clamp(32px, 6vw, 56px); animation: fadeUp 1s ease; }
+    header p { font-size: 19px; margin: 12px 0 30px; animation: fadeUp 1.3s ease; }
 
-        section {
-            padding: 50px 20px;
-        }
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      padding: 13px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+      transition: transform .3s;
+    }
+    .btn:hover { transform: translateY(-4px); }
 
-        h2 {
-            color: #333;
-        }
+    section { max-width: 1000px; margin: 0 auto; padding: 70px 20px; text-align: center; }
+    h2 { color: var(--dark); font-size: 32px; margin-bottom: 14px; }
 
-        p {
-            font-size: 18px;
-            color: #555;
-        }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .card {
+      background: #fff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      border-top: 4px solid var(--primary);
+      box-shadow: 0 6px 24px rgba(74,91,220,.12);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 14px 34px rgba(74,91,220,.25); }
+    .card span { font-size: 40px; }
+    .card h3 { color: var(--dark); margin: 10px 0 6px; }
 
-        button {
-            background-color: #4a5bdc;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-        }
+    footer { background: var(--dark); color: #cbd0e8; text-align: center; padding: 24px; }
 
-        footer {
-            background-color: #222;
-            color: white;
-            padding: 15px;
-        }
-    </style>
+    @keyframes gradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dark glass theme */
+    body { background: #0b0d1c; color: #b9bfdc; }
+    nav { background: rgba(11,13,28,.8); backdrop-filter: blur(12px); }
+    section { scroll-margin-top: 70px; }
+    header {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #2a2470, #0b0d1c 70%);
+      animation: none;
+    }
+    header::before, header::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .5;
+      animation: float 9s ease-in-out infinite;
+    }
+    header::before { background: #6366f1; top: 8%; left: 5%; }
+    header::after { background: #ec4899; bottom: 5%; right: 5%; animation-delay: -4s; }
+    header > * { position: relative; z-index: 1; }
+    header h1 {
+      background: linear-gradient(90deg, #a5b4fc, #f0abfc, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header h1 span { color: #fff; }
+    .btn { background: linear-gradient(90deg, #6366f1, #db2777); color: #fff; box-shadow: 0 0 30px rgba(168,85,247,.5); }
+    h2, .card h3 { color: #fff; }
+    .card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: none;
+    }
+    .card p { color: #b9bfdc; }
+    .card:hover { border-color: #a78bfa; box-shadow: 0 0 35px rgba(139,92,246,.35); }
+    footer { background: #070814; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(50px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
 
-    <header>
-        <h1>Welcome to My Website</h1>
-        <p>My First Static Website using GitHub Pages</p>
-    </header>
+  <nav>
+    <a href="#home" class="logo">Santhiya S</a>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </nav>
 
-    <section>
-        <h2>About Me</h2>
-        <p>Hello! I am learning Web Development.</p>
-        <p>This website is created using HTML and CSS.</p>
-        <button>Explore More</button>
-    </section>
+  <header id="home">
+    <h1>Hi, I'm Santhiya S <span>👋</span></h1>
+    <p>My First Static Website using GitHub Pages</p>
+    <a href="#about" class="btn">Explore More</a>
+  </header>
 
-    <footer>
-        <p>Created as part of DevOps Internship Task 5</p>
-    </footer>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am learning Web Development and DevOps.</p>
+    <p>This website is created using HTML and CSS.</p>
+  </section>
+
+  <section id="skills">
+    <h2>What I'm Learning</h2>
+    <div class="cards">
+      <div class="card">
+        <span>🌐</span>
+        <h3>HTML &amp; CSS</h3>
+        <p>Building clean and responsive web pages.</p>
+      </div>
+      <div class="card">
+        <span>🔧</span>
+        <h3>Git &amp; GitHub</h3>
+        <p>Tracking code changes and sharing projects.</p>
+      </div>
+      <div class="card">
+        <span>🚀</span>
+        <h3>GitHub Pages</h3>
+        <p>Deploying static websites for free.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Created as part of DevOps Internship Task 6</p>
+  </footer>
 
 </body>
 </html>
